@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afternoon Tea Order Summary</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'tea-cream': '#FBF8F3',
+                        'tea-sage': '#E0E8E1',
+                        'tea-blush': '#F5E8E4',
+                        'tea-charcoal': '#333333',
+                        'tea-brown': '#5A4E4E',
+                        'tea-copper': '#B87333',
+                        'tea-forest': '#2D4B3F'
+                    },
+                    fontFamily: {
+                        'display': ['"Playfair Display"', 'serif'],
+                        'body': ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FBF8F3;
+            color: #333333;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+        .section-fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hover-lift {
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+
+    <div class="max-w-5xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-20 section-fade-in">
+            <span class="text-tea-copper font-semibold tracking-widest uppercase text-sm mb-2 block">Order Records</span>
+            <h1 class="font-display text-5xl md:text-6xl text-tea-brown font-bold leading-tight">Afternoon Tea Order Summary</h1>
+            <div class="w-24 h-1 bg-tea-sage mx-auto mt-6 rounded-full"></div>
+        </header>
+
+        <!-- Section: 2024.10.04 Friday -->
+        <section class="mb-24 section-fade-in" style="animation-delay: 0.1s;">
+            <div class="flex items-center gap-4 mb-8">
+                <h2 class="font-display text-3xl text-tea-forest font-bold">Friday, Oct 04, 2024</h2>
+                <div class="flex-grow h-px bg-tea-sage"></div>
+            </div>
+
+            <!-- Person Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                <!-- Mei -->
+                <div class="glass-card rounded-2xl p-6 hover-lift">
+                    <h3 class="font-display text-xl font-bold text-tea-brown mb-4 border-b border-tea-sage pb-2">Mei (正宣Dio)</h3>
+                    <ul class="space-y-4 text-sm">
+                        <li>
+                            <p class="font-semibold text-tea-charcoal">厚切嫰牛(6吋)+嫩煎蛋+B套餐 (x1)</p>
+                            <p class="text-xs text-tea-brown mt-1 italic leading-relaxed">蜂蜜燕麥面包, 蜂蜜芥末醬, 不要青椒, 醃黃瓜, 不加辣</p>
+                        </li>
+                        <li>
+                            <p class="font-semibold text-tea-charcoal">冰紅茶 (x1)</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Van -->
+                <div class="glass-card rounded-2xl p-6 hover-lift">
+                    <h3 class="font-display text-xl font-bold text-tea-brown mb-4 border-b border-tea-sage pb-2">Van (簡銘伸副理)</h3>
+                    <ul class="space-y-4 text-sm">
+                        <li>
+                            <p class="font-semibold text-tea-charcoal">燒烤牛肉12吋 (x1)</p>
+                            <p class="text-xs text-tea-brown mt-1 italic leading-relaxed">巴馬乾酪麵包, 美乃滋, 生菜, 番茄, 大黃瓜</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Tiffany -->
+                <div class="glass-card rounded-2xl p-6 hover-lift">
+                    <h3 class="font-display text-xl font-bold text-tea-brown mb-4 border-b border-tea-sage pb-2">Tiffany Wu</h3>
+                    <ul class="space-y-4 text-sm">
+                        <li>
+                            <p class="font-semibold text-tea-charcoal">百味俱樂部6吋+A套餐 (x1)</p>
+                            <p class="text-xs text-tea-brown mt-1 italic leading-relaxed">蜂蜜燕麥麵包, 美乃滋, 辣 (不要洋蔥, 黑橄欖)</p>
+                        </li>
+                        <li>
+                            <p class="font-semibold text-tea-charcoal">冰紅茶 (x1)</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Date Item Breakdown -->
+            <div class="bg-white/60 rounded-3xl p-8 mb-8">
+                <h4 class="font-display text-xl font-bold mb-6 text-tea-forest">Daily Breakdown</h4>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="text-tea-brown uppercase text-xs tracking-wider border-b border-tea-sage">
+                                <th class="py-3 font-semibold">Item</th>
+                                <th class="py-3 font-semibold text-center">Qty</th>
+                                <th class="py-3 font-semibold text-right">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-tea-sage/30">
+                            <tr>
+                                <td class="py-4 text-sm">厚切嫰牛(6吋)+嫩煎蛋+B套餐</td>
+                                <td class="py-4 text-sm text-center">1</td>
+                                <td class="py-4 text-sm text-right">$240</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 text-sm">冰紅茶</td>
+                                <td class="py-4 text-sm text-center">2</td>
+                                <td class="py-4 text-sm text-right">$0</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 text-sm">燒烤牛肉12吋</td>
+                                <td class="py-4 text-sm text-center">1</td>
+                                <td class="py-4 text-sm text-right">$240</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 text-sm">百味俱樂部6吋+A套餐</td>
+                                <td class="py-4 text-sm text-center">1</td>
+                                <td class="py-4 text-sm text-right">$240</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-6 flex justify-end">
+                    <div class="text-right">
+                        <p class="text-xs uppercase text-tea-brown font-semibold tracking-widest mb-1">Date Total</p>
+                        <p class="text-3xl font-display font-bold text-tea-forest">$720</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: 2024.10.09 Wednesday -->
+        <section class="mb-24 section-fade-in" style="animation-delay: 0.2s;">
+            <div class="flex items-center gap-4 mb-8">
+                <h2 class="font-display text-3xl text-tea-forest font-bold">Wednesday, Oct 09, 2024</h2>
+                <div class="flex-grow h-px bg-tea-sage"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                <!-- Mei -->
+                <div class="glass-card rounded-2xl p-6 hover-lift">
+                    <h3 class="font-display text-xl font-bold text-tea-brown mb-4 border-b border-tea-sage pb-2">Mei (正宣Dio)</h3>
+                    <ul class="space-y-1 text-sm">
+                        <li class="flex justify-between"><span>高麗菜冬粉</span><span>x2</span></li>
+                        <li class="flex justify-between"><span>高麗菜香菇</span><span>x2</span></li>
+                        <li class="flex justify-between"><span>豆漿</span><span>x1</span></li>
+                        <li class="flex justify-between"><span>醬油膏</span><span>x1</span></li>
+                        <li class="flex justify-between"><span>自製辣椒油</span><span>x1</span></li>
+                    </ul>
+                </div>
+
+                <!-- Van -->
+                <div class="glass-card rounded-2xl p-6 hover-lift">
+                    <h3 class="font-display text-xl font-bold text-tea-brown mb-4 border-b border-tea-sage pb-2">Van (簡銘伸副理)</h3>
+                    <ul class="space-y-1 text-sm">
+                        <li class="flex justify-between"><span>高麗菜冬粉</span><span>x2</span></li>
+                        <li class="flex justify-between"><span>高麗菜香菇</span><span>x2</span></li>
+                        <li class="flex justify-between"><span>豆漿</span><span>x1</span></li>
+                        <li class="flex justify-between"><span>自製辣椒油</span><span>x2</span></li>
+                    </ul>
+                </div>
+
+                <!-- Tiffany -->
+                <div class="glass-card rounded-2xl p-6 hover-lift">
+                    <h3 class="font-display text-xl font-bold text-tea-brown mb-4 border-b border-tea-sage pb-2">Tiffany Wu</h3>
+                    <ul class="space-y-1 text-sm">
+                        <li class="flex justify-between"><span>高麗菜香菇</span><span>x4</span></li>
+                        <li class="flex justify-between"><span>豆漿</span><span>x1</span></li>
+                        <li class="flex justify-between"><span>甜辣醬</span><span>x2</span></li>
+                    </ul>
+                </div>
+
+                <!-- 蔡鴻基 -->
+                <div class="glass-card rounded-2xl p-6 hover-lift">
+                    <h3 class="font-display text-xl font-bold text-tea-brown mb-4 border-b border-tea-sage pb-2">蔡鴻基</h3>
+                    <ul class="space-y-1 text-sm">
+                        <li class="flex justify-between"><span>高麗菜冬粉</span><span>x2</span></li>
+                        <li class="flex justify-between"><span>高麗菜香菇</span><span>x2</span></li>
+                        <li class="flex justify-between"><span>豆漿</span><span>x1</span></li>
+                        <li class="flex justify-between"><span>醬油膏</span><span>x1</span></li>
+                        <li class="flex justify-between"><span>自製辣椒油</span><span>x1</span></li>
+                    </ul>
+                </div>
+
+                <!-- 徐秀香 -->
+                <div class="glass-card rounded-2xl p-6 hover-lift">
+                    <h3 class="font-display text-xl font-bold text-tea-brown mb-4 border-b border-tea-sage pb-2">徐秀香</h3>
+                    <ul class="space-y-1 text-sm">
+                        <li class="flex justify-between"><span>高麗菜香菇</span><span>x5</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Date Item Breakdown -->
+            <div class="bg-white/60 rounded-3xl p-8 mb-8 border border-white/40 shadow-sm">
+                <h4 class="font-display text-xl font-bold mb-6 text-tea-forest">Daily Breakdown</h4>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="text-tea-brown uppercase text-xs tracking-wider border-b border-tea-sage">
+                                <th class="py-3 font-semibold">Item</th>
+                                <th class="py-3 font-semibold text-center">Qty</th>
+                                <th class="py-3 font-semibold text-right">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-tea-sage/30">
+                            <tr><td class="py-3 text-sm">高麗菜冬粉</td><td class="py-3 text-sm text-center">6</td><td class="py-3 text-sm text-right">$150</td></tr>
+                            <tr><td class="py-3 text-sm">高麗菜香菇</td><td class="py-3 text-sm text-center">15</td><td class="py-3 text-sm text-right">$375</td></tr>
+                            <tr><td class="py-3 text-sm">豆漿</td><td class="py-3 text-sm text-center">4</td><td class="py-3 text-sm text-right">$80</td></tr>
+                            <tr><td class="py-3 text-sm">醬油膏</td><td class="py-3 text-sm text-center">2</td><td class="py-3 text-sm text-right">$0</td></tr>
+                            <tr><td class="py-3 text-sm">自製辣椒油</td><td class="py-3 text-sm text-center">4</td><td class="py-3 text-sm text-right">$0</td></tr>
+                            <tr><td class="py-3 text-sm">甜辣醬</td><td class="py-3 text-sm text-center">2</td><td class="py-3 text-sm text-right">$0</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-6 flex justify-end">
+                    <div class="text-right">
+                        <p class="text-xs uppercase text-tea-brown font-semibold tracking-widest mb-1">Date Total</p>
+                        <p class="text-3xl font-display font-bold text-tea-forest">$605</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grand Total Section -->
+        <section class="mt-32 mb-12 section-fade-in" style="animation-delay: 0.3s;">
+            <div class="relative bg-tea-forest rounded-[2rem] p-8 md:p-12 text-white overflow-hidden shadow-2xl">
+                <!-- Abstract Design Elements -->
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-tea-copper/20 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-10 -left-10 w-60 h-60 bg-white/5 rounded-full blur-3xl"></div>
+                
+                <div class="relative z-10">
+                    <h2 class="font-display text-4xl mb-8">Summary Overview</h2>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        <div>
+                            <h3 class="text-tea-sage uppercase text-xs font-bold tracking-[0.2em] mb-6">Aggregated Quantities</h3>
+                            <ul class="space-y-3 text-sm opacity-90">
+                                <li class="flex justify-between border-b border-white/10 pb-2"><span>厚切嫰牛(6吋)+嫩煎蛋+B套餐</span><span>1</span></li>
+                                <li class="flex justify-between border-b border-white/10 pb-2"><span>冰紅茶</span><span>2</span></li>
+                                <li class="flex justify-between border-b border-white/10 pb-2"><span>燒烤牛肉12吋</span><span>1</span></li>
+                                <li class="flex justify-between border-b border-white/10 pb-2"><span>百味俱樂部6吋+A套餐</span><span>1</span></li>
+                                <li class="flex justify-between border-b border-white/10 pb-2"><span>高麗菜冬粉</span><span>6</span></li>
+                                <li class="flex justify-between border-b border-white/10 pb-2"><span>高麗菜香菇</span><span>15</span></li>
+                                <li class="flex justify-between border-b border-white/10 pb-2"><span>豆漿</span><span>4</span></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="flex flex-col justify-center items-end text-right">
+                            <div class="bg-white/10 p-8 rounded-2xl inline-block backdrop-blur-md border border-white/10">
+                                <p class="text-tea-sage uppercase text-xs font-bold tracking-[0.3em] mb-4">Grand Total Cost</p>
+                                <p class="text-6xl md:text-7xl font-display font-bold text-tea-blush leading-none">$1325</p>
+                                <p class="mt-4 text-xs italic text-tea-sage opacity-70">Total across all listed dates</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>
